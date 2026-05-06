@@ -1,0 +1,32 @@
+# --- Core ---
+numpy<2
+PyYAML
+tqdm
+soundfile
+librosa
+pyrubberband           # time-stretching (ต้อง: brew install rubberband)
+
+# --- ASR (Chinese) ---
+faster-whisper
+
+# --- Speaker diarization ---
+# pyannote ต้อง HuggingFace token + accept terms ที่:
+#   https://huggingface.co/pyannote/speaker-diarization-3.1
+pyannote.audio==3.3.2
+
+# --- Translation (zh -> th) ---
+transformers>=4.41
+sentencepiece
+torch                  # บน macOS ใช้ MPS, บน 4090 ใช้ CUDA
+
+# --- Source separation (BGM แยกเสียงพูด) ---
+demucs
+
+# --- TTS ไทย + voice cloning ---
+# ติดตั้งแยก เพราะ deps ขัดกันบ่อย:
+#   pip install git+https://github.com/myshell-ai/MeloTTS.git
+#   pip install git+https://github.com/myshell-ai/OpenVoice.git
+# ดู src/synthesize.py มี comment
+
+# --- Optional: lip sync (รันบนเครื่อง CUDA เท่านั้น) ---
+# ดู src/lipsync.py

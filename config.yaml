@@ -1,0 +1,50 @@
+# Default config — override ผ่าน CLI ได้
+paths:
+  work_dir: work        # ไฟล์ระหว่างทาง (audio, segments, json)
+  output_dir: output    # video สำเร็จ
+
+audio:
+  sample_rate: 16000    # สำหรับ Whisper / pyannote
+  tts_sample_rate: 24000
+
+asr:
+  model: large-v3       # large-v3 / medium / small
+  device: auto          # auto / cuda / mps / cpu
+  compute_type: auto    # auto = float16 บน GPU, int8 บน CPU
+  language: zh
+  word_timestamps: true
+
+diarization:
+  hf_token_env: HF_TOKEN              # ตั้ง: export HF_TOKEN=hf_xxx
+  model: pyannote/speaker-diarization-3.1
+  min_speakers: null                   # ถ้ารู้จำนวนตัวละครก็ใส่
+  max_speakers: null
+
+translation:
+  model: facebook/nllb-200-distilled-600M
+  src_lang: zho_Hans
+  tgt_lang: tha_Thai
+  max_length: 256
+
+separation:
+  enabled: true                        # ใช้ demucs แยก vocals/BGM
+  model: htdemucs
+
+synthesis:
+  base_tts: melotts                    # melotts | gtts (fallback)
+  voice_clone: openvoice_v2            # openvoice_v2 | none
+  language: TH
+  speed: 1.0
+  reference_seconds: 8                 # ความยาวคลิปอ้างอิงสำหรับ clone
+
+timing:
+  # ถ้า TTS ออกมายาวกว่า segment เดิม — บีบยังไง
+  max_speedup: 1.4                     # เกินนี้จะปล่อยเลยขอบเขต segment
+  min_slowdown: 0.85
+  preserve_pitch: true                 # ใช้ rubberband
+
+lipsync:
+  enabled: false                       # เปิดเฉพาะตอนรันบนเครื่อง CUDA
+  model_dir: models/wav2lip
+  pads: [0, 10, 0, 0]
+  resize_factor: 1
